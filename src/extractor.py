@@ -1,4 +1,4 @@
-import train_model from model
+from model import train_model
 
 def extract_otp(message, model):
     # Process one SMS

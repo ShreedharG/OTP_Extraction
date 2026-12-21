@@ -1,4 +1,4 @@
-import pandas as pd
+import pandas as pd 
 import os
 
 from utils import normalise_text, run_with_animation
@@ -13,10 +13,17 @@ def load_dataset():
     return pd.read_csv(dataset_path, dtype={"expected_otp": str}, keep_default_na=False)
 
 def classify_result(expected_otp, extracted_otp):
-    if(normalise_text(expected_otp) == normalise_text(extracted_otp)):
+
+    expected_missing = pd.isna(expected_otp) or str(expected_otp).strip() == ''
+    extracted_missing = pd.isna(extracted_otp) or str(extracted_otp).strip() == ''
+
+    if expected_missing and extracted_missing:
         return True
-    
-    return False
+
+    if expected_missing or extracted_missing:
+        return False
+
+    return normalise_text(expected_otp) == normalise_text(extracted_otp)
 
 def save_results_to_csv(correct_cases, failed_cases):
     path = os.path.dirname(os.path.abspath(__file__))
@@ -33,9 +40,22 @@ def save_results_to_csv(correct_cases, failed_cases):
 def main():
     # 1. Load dataset
     dataset = load_dataset()
-    print("======== Dataset loaded ========")
+    print("======== Dataset loaded ========\n\n")
+
+    print("\n===== DEBUGGING DATASET =====")
+
+    print("Dataset shape:", dataset.shape)
+    print("Expected OTP null values:", dataset['expected_otp'].isna().sum())
+    print("Expected OTP empty strings:", (dataset['expected_otp'] == '').sum())
+
+    print("\nFirst 10 expected OTP values:")
+    for value in dataset['expected_otp'].head(10):
+        print(repr(value), type(value))
+
+    print("=============================\n")
 
     # 2. Train model
+    print("======== Training model ========")
     model = run_with_animation(train_model, dataset)
 
     # 3. Iterate through messages
@@ -56,7 +76,7 @@ def main():
     # 4. Save results to CSV
     save_results_to_csv(correct_cases, failed_cases)
 
-    print("===================== EXTRACTION COMPLETED =====================")
+    print("\n\n===================== EXTRACTION COMPLETED =====================")
     print("Total messages:", len(dataset))
     print("Correct cases:", len(correct_cases))
     print("Failed cases:", len(failed_cases))
