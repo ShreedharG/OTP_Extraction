@@ -3,7 +3,7 @@ import os
 
 path = os.path.dirname(os.path.abspath(__file__))
 data = pd.read_csv(
-    os.path.join(path, "OTP_dataset.csv"),
+    os.path.join(path, "master_data.csv"),
     dtype={"expected_otp": str},
     keep_default_na=False
 )
