@@ -41,19 +41,7 @@ def main():
     # 1. Load dataset
     dataset = load_dataset()
     print("======== Dataset loaded ========\n\n")
-
-    print("\n===== DEBUGGING DATASET =====")
-
-    print("Dataset shape:", dataset.shape)
-    print("Expected OTP null values:", dataset['expected_otp'].isna().sum())
-    print("Expected OTP empty strings:", (dataset['expected_otp'] == '').sum())
-
-    print("\nFirst 10 expected OTP values:")
-    for value in dataset['expected_otp'].head(10):
-        print(repr(value), type(value))
-
-    print("=============================\n")
-
+    
     # 2. Train model
     print("======== Training model ========")
     model = run_with_animation(train_model, dataset)
