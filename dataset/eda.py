@@ -58,10 +58,3 @@ for _, otp in positive_otp_count.iterrows():
 print("\nOTP validation:")
 print("Valid:", valid_otp_count)
 print("Invalid:", invalid_otp_count)
-
-
-# Print and inspect duplicate messages
-duplicate_messages = data[data.duplicated(subset=['text'], keep=False)]
-print("\nDuplicate messages' OTPs:")
-print(duplicate_messages['expected_otp'])
-print("Number of duplicate messages: " + str(len(duplicate_messages)))
