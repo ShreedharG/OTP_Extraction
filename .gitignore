@@ -1,1 +1,6 @@
-/Extras
+# Ignore the outputs directory
+/outputs
+
+# Ignore the virtual environment directory
+/venv
+*pycache*
